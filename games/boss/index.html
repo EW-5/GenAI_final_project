@@ -1,0 +1,73 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="utf-8">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='9' fill='%23a83e27'/%3E%3Cpath d='M12 11v10m8-10v10' stroke='%23fff2df' stroke-width='3' stroke-linecap='round'/%3E%3C/svg%3E">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f7f5ef">
+  <title>老闆來了快工作！｜小歇一下</title>
+  <link rel="stylesheet" href="../../assets/site.css">
+  <script type="module" src="./game.js"></script>
+</head>
+<body>
+  <header class="topbar shell">
+    <a class="brand" href="../../"><span class="brand-icon" aria-hidden="true"><i></i><i></i></span>小歇一下</a>
+    <button type="button" class="quiet" data-sound aria-pressed="false">音效</button>
+  </header>
+  <main class="shell game-page">
+    <a class="back" href="../../">← 遊戲選單</a>
+    <div class="game-heading">
+      <div><p class="eyebrow"><span class="dot"></span> 01 / OFFICE SHIFT</p><h1>老闆來了快工作<span class="accent">！</span></h1></div>
+      <button type="button" class="quiet" id="pause" disabled>暫停</button>
+    </div>
+    <div class="game-layout">
+      <section class="playfield" aria-label="3D 辦公室">
+        <div class="shift-bar">
+          <div><strong id="shift-name">第 1 關 / 早上</strong><span id="shift-time">剩 28 秒</span></div>
+          <div><label for="shift-progress" id="shift-goal">本關 0 / 120 分</label><progress id="shift-progress" value="0" max="120"></progress><span id="shift-gap">還差 120 分</span></div>
+        </div>
+        <div class="stage" id="stage">
+          <canvas id="office" aria-hidden="true"></canvas>
+          <span class="stage-label" aria-hidden="true">平面圖 / 3F</span>
+          <p id="notice" class="notice" role="status" hidden></p>
+          <div id="closing-clock" class="closing-clock" aria-hidden="true" hidden>
+            <span id="clock-label"></span><strong id="clock-time"></strong><b id="clock-beat"></b>
+          </div>
+          <div id="overlay" class="overlay">
+            <div class="panel" id="panel">
+              <p class="eyebrow" id="panel-label">01 / 上班打卡</p>
+              <h2 id="panel-title">今天怎麼摸魚？</h2>
+              <p id="panel-text" hidden></p>
+              <ol class="how-to" id="how-to">
+                <li><strong>按住就得分</strong><span>按住 <kbd>空白鍵</kbd> 或「按住摸魚」，每秒得 10 分，連續按住有加成。</span></li>
+                <li><strong>老闆開始檢查前放手</strong><span>預警和接近時仍可得分，紅色檢查提示亮起就會被抓。等提示消失再按最安全。</span></li>
+                <li><strong>三關都過才下班</strong><span>早上、中午、下午各有分數門檻。時間到沒達標就出局，全過後可挑戰加班。</span></li>
+              </ol>
+              <div id="result" class="result" hidden></div>
+              <div class="panel-actions">
+                <button type="button" class="primary" id="action">開始上班 <span aria-hidden="true">→</span></button>
+                <button type="button" class="quiet" id="clock-out" hidden>結算下班</button>
+                <a id="exit" class="quiet" href="../../" hidden>返回首頁</a>
+              </div>
+            </div>
+            <p class="countdown" id="countdown" role="status" hidden></p>
+          </div>
+        </div>
+        <div class="controls">
+          <div><strong id="status">尚未打卡</strong><span id="control-hint">按住空白鍵摸魚，放開恢復工作</span></div>
+          <button type="button" class="hold" id="hold" disabled>按住摸魚 <kbd>Space</kbd></button>
+        </div>
+      </section>
+      <aside class="scoreboard" aria-label="成績與紀錄">
+        <p class="eyebrow">本日工作報表</p>
+        <div class="stat main-stat"><span>摸魚分數</span><strong id="score">0</strong><span class="multiplier" id="multiplier">×1</span></div>
+        <div class="stat"><span>最佳進度</span><strong id="best-stage">—</strong></div>
+        <div class="stat"><span>歷史最高分</span><strong id="best-score">0</strong></div>
+        <div class="stat"><span>最長存活</span><strong id="best-time">00:00</strong></div>
+        <p class="tip">連續摸魚 <strong>5 秒 ×1.5</strong><br>連續摸魚 <strong>10 秒 ×2</strong></p>
+      </aside>
+    </div>
+  </main>
+  <footer class="shell footer"><span>小歇一下</span><span>單機小遊戲 · 01</span></footer>
+</body>
+</html>

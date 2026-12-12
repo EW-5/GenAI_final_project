@@ -1,0 +1,153 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="utf-8">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='9' fill='%23a83e27'/%3E%3Cpath d='M12 11v10m8-10v10' stroke='%23fff2df' stroke-width='3' stroke-linecap='round'/%3E%3C/svg%3E">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f7f5ef">
+  <title>小歇一下｜療癒小遊戲</title>
+  <link rel="stylesheet" href="./assets/site.css">
+  <link rel="stylesheet" href="./games/cat/cat.css">
+  <link rel="stylesheet" href="./games/phone/phone.css">
+  <link rel="stylesheet" href="./games/classroom/classroom.css">
+  <script type="module" src="./assets/home.js"></script>
+</head>
+<body>
+  <header class="topbar shell">
+    <a class="brand" href="./"><span class="brand-icon" aria-hidden="true"><i></i><i></i></span>小歇一下</a>
+    <button type="button" class="quiet" data-sound aria-pressed="false">音效</button>
+  </header>
+  <main class="shell">
+    <section class="intro">
+      <p class="eyebrow"><span class="dot"></span> TINY BREAK ARCADE</p>
+      <h1>今天，<br class="mobile-break">小歇一下<span class="accent">。</span></h1>
+      <p>給忙碌日常留一點空白。挑個小遊戲，休息一下。</p>
+    </section>
+    <section aria-labelledby="library">
+      <div class="section-title"><h2 id="library">遊戲選單</h2><span>05 / 05 開放遊玩</span></div>
+      <article class="featured">
+        <div class="feature-copy">
+          <p class="eyebrow"><span class="dot"></span> 01 / 本日值班</p>
+          <h3>老闆來了<br>快工作<span class="accent">！</span></h3>
+          <p>趁老闆沒看見，多摸一點魚。<br>闖過早上、中午和下午三關。</p>
+          <a class="primary" href="./games/boss/">開始遊戲 <span aria-hidden="true">→</span></a>
+        </div>
+        <div class="feature-art" aria-hidden="true">
+          <span class="art-label">FIG. 01 <span></span> OFFICE FLOOR</span>
+          <canvas id="office-preview"></canvas>
+          <span class="art-index">01</span>
+        </div>
+      </article>
+      <article class="featured featured-cat">
+        <div class="feature-copy">
+          <p class="eyebrow"><span class="dot"></span> 02 / 桌面巡邏</p>
+          <h3>貓咪<br>推推樂<span class="accent">。</span></h3>
+          <p>伸出貓掌，推下目標、挪開花瓶。<br>趕在主人回家前闖過十關。</p>
+          <a class="primary" href="./games/cat/">開始遊戲 <span aria-hidden="true">→</span></a>
+        </div>
+        <div class="feature-art" aria-hidden="true">
+          <span class="art-label">FIG. 02 <span></span> THE TABLETOP</span>
+          <svg class="cat-scene" id="cat-preview"></svg>
+          <span class="art-index">02</span>
+        </div>
+      </article>
+      <article class="featured featured-ice">
+        <div class="feature-copy">
+          <p class="eyebrow"><span class="dot"></span> 03 / 今日口味</p>
+          <h3>冰淇淋<br>不要倒<span class="accent">！</span></h3>
+          <p>接住每一球，也要顧好整座塔的重心。<br>從悠閒到挑戰，看看能疊多高。</p>
+          <a class="primary" href="./games/ice-cream/">開始遊戲 <span aria-hidden="true">→</span></a>
+        </div>
+        <div class="feature-art" aria-hidden="true">
+          <span class="art-label">FIG. 03 <span></span> SCOOP STACK</span>
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 340">
+            <defs>
+              <g id="scoop">
+                <path fill="var(--base)" d="M-55 10-50-10-31-33-9-43 17-41 40-25 54-4 57 16 41 27 19 25 4 31-21 27-44 28-61 19Z"/>
+                <path fill="var(--light)" d="m-50-10 19-23 22-10 26 2 14 17L1-15l-29-5z"/>
+                <path fill="var(--mid)" d="m31-24-14-17 23 16 14 21-17 13-30-7L1-15z"/>
+                <path fill="var(--dark)" d="m54-4 3 20-16 11-22-2-15 6-25-4-23 1-17-9 32-3 30 6 30-5z"/>
+                <path fill="#fff7df" opacity=".55" d="m-39-8 9-8 12 4-10 7z"/>
+              </g>
+              <clipPath id="waffle"><path d="m256 216 105 1-45 82-10 1z"/></clipPath>
+            </defs>
+            <path fill="#785643" opacity=".15" d="m104 249 204 82 226-74-204-79z"/>
+            <path fill="#aa785f" d="M104 244v12l205 75 225-77v-12z"/>
+            <path fill="#d9ac90" d="m104 244 205 75v12l-205-75z"/>
+            <path fill="#f6ddbe" d="m104 244 222-76 208 74-225 77z"/>
+            <path fill="none" stroke="#bb947a" stroke-opacity=".43" d="m143 258 222-76m-181 91 222-76m-182 91 222-77m-183 92 223-77M150 228l207 75m-165-90 207 75m-163-90 207 75m-161-90 207 74"/>
+            <ellipse cx="312" cy="292" rx="74" ry="15" fill="#88624d" opacity=".19"/>
+            <path fill="#d5a167" d="m256 216 21-13 65 1 19 13-45 82-10 1z"/>
+            <path fill="#ad724d" d="m311 227 50-10-45 82-10 1z"/>
+            <path d="m238 221 74 90m-53-90 74 90m-53-90 74 90m-53-90 74 90m-53-90 74 90m-53-90 74 90m-111-92-74 90m94-90-74 90m94-90-74 90m94-90-74 90m94-90-74 90" clip-path="url(#waffle)" stroke="#885733" stroke-width="2" stroke-opacity=".43"/>
+            <ellipse cx="309" cy="216" rx="54" ry="12" fill="#e3b481"/>
+            <use href="#scoop" transform="translate(307 197) scale(.92)" style="--base:#f3d6a3;--light:#fff0ca;--mid:#e8bd83;--dark:#cc9964"/>
+            <use href="#scoop" transform="translate(296 154) rotate(-6) scale(.85)" style="--base:#e8a59f;--light:#ffd1c5;--mid:#d28b83;--dark:#b96e6c"/>
+            <use href="#scoop" transform="translate(312 112) rotate(5) scale(.82)" style="--base:#b8876e;--light:#d7a98d;--mid:#9e6c57;--dark:#835846"/>
+            <path d="M315 35v43m-15 0h30" fill="none" stroke="#926b57" stroke-width="1.5" stroke-dasharray="3 5"/>
+            <path d="M340 51h44m-37-7-7 7 7 7" fill="none" stroke="#a37b64" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+            <use href="#scoop" transform="translate(429 49) rotate(9) scale(.84)" style="--base:#a8b88b;--light:#d7dfb6;--mid:#8e9f73;--dark:#738457"/>
+            <path fill="#b9865b" d="m228 129 4 9 9 4-9 4-4 9-4-9-9-4 9-4zM386 174l3 6 6 3-6 3-3 6-3-6-6-3 6-3z"/>
+            <g transform="translate(417 231) rotate(-11)">
+              <path fill="#b9896d" d="m-27 2 46-6 13 9v9l-47 7-12-9z"/>
+              <path fill="#fff0d7" d="m-27 2 46-6 13 9-47 8z"/>
+              <path fill="#9b5f53" d="m-12 6 25-4 5 2-25 5z"/>
+            </g>
+          </svg>
+          <span class="art-index">03</span>
+        </div>
+      </article>
+      <article class="featured featured-phone">
+        <div class="feature-copy">
+          <p class="eyebrow"><span class="dot"></span> 04 / 睡前五分鐘</p>
+          <h3>手機不要<br>砸到臉<span class="accent">！</span></h3>
+          <p>再滑一下就睡。往左右穩住手機，看看你能撐多久。</p>
+          <a class="primary" href="./games/phone/">開始遊戲 <span aria-hidden="true">→</span></a>
+        </div>
+        <div class="feature-art" aria-hidden="true">
+          <span class="art-label">FIG. 04 <span></span> NIGHT SHIFT</span>
+          <svg viewBox="0 0 640 340">
+            <ellipse cx="326" cy="290" rx="159" ry="20" fill="#685d72" opacity=".17"/>
+            <circle cx="200" cy="134" r="68" fill="#f5dbac" opacity=".55"/>
+            <circle cx="199" cy="134" r="31" fill="#eed3a0" stroke="#f8e2b9" stroke-width="5"/>
+            <rect x="223" y="78" width="221" height="221" rx="29" fill="#8c7480"/>
+            <rect x="231" y="86" width="205" height="205" rx="23" fill="#ecd7c8"/>
+            <rect x="250" y="122" width="165" height="104" rx="24" fill="#f8ebdc" transform="rotate(-3 331 174)"/>
+            <ellipse cx="334" cy="178" rx="38" ry="42" fill="#5d4c54"/>
+            <path d="M301 181q29-1 49-21l16 19v10q0 29-32 33-33-4-33-33Z" fill="#ebbaa0"/>
+            <path d="M310 189q6-6 12 0m24 0q6-6 12 0m-28 13q4 4 9 0" fill="none" stroke="#604c51" stroke-width="2.5" stroke-linecap="round"/>
+            <path d="M274 246q3-30 45-29h30q38 3 42 29Z" fill="#78879b"/>
+            <path d="M231 247q48-13 103-3t102 0v24q0 23-24 23H254q-23 0-23-23Z" fill="#6e897c"/>
+            <path d="M240 260q48-9 95-1t92-1m-187 13q48-9 95-1t92-1m-140-24v42m48-39v39m48-34v34" fill="none" stroke="#b9c7b6" opacity=".6"/>
+            <path d="M280 229q-19-70 25-79m83 78q15-50-19-77" fill="none" stroke="#dfa991" stroke-width="15" stroke-linecap="round"/>
+            <g transform="translate(335 131) rotate(13)">
+              <rect x="-29" y="-48" width="58" height="96" rx="10" fill="#444b54"/>
+              <rect x="-24" y="-43" width="48" height="84" rx="7" fill="#cbdcd0"/>
+              <path d="M-7-39H7m-22 39h30m-30 8H8m-23 11h30m-30 8H4" stroke="#6d827d" stroke-width="2.5" stroke-linecap="round"/>
+              <path d="M-16-31h32v23h-32z" fill="#f3dfbd"/>
+              <path d="m-16-10 11-13 8 7 6-5 7 10v3h-32Z" fill="#94a898"/>
+            </g>
+            <path d="M294 95q-16 8-20 26m4-23q-9 8-10 16m113-14q12 8 14 21" fill="none" stroke="#987681" stroke-width="2" stroke-linecap="round"/>
+            <path d="M479 102a23 23 0 1 0 27 29 22 22 0 0 1-27-29Zm26-6 3 6 6 3-6 3-3 6-3-6-6-3 6-3Z" fill="#fdf0cf"/>
+          </svg>
+          <span class="art-index">04</span>
+        </div>
+      </article>
+      <article class="featured featured-classroom">
+        <div class="feature-copy">
+          <p class="eyebrow"><span class="dot"></span> 05 / 教室對抗賽</p>
+          <h3>上課賣亂來<span class="accent">！</span></h3>
+          <p>趁老師背對教室，和藍隊一起打氣、偷吃、射紙飛機、翻水瓶。誰先完成四項任務？</p>
+          <a class="primary" href="./games/classroom/">開始遊戲 <span aria-hidden="true">→</span></a>
+        </div>
+        <div class="feature-art" aria-hidden="true">
+          <span class="art-label">FIG. 05 <span></span> CLASSROOM CHAOS</span>
+          <canvas id="classroom-preview"></canvas>
+          <span class="art-index">05</span>
+        </div>
+      </article>
+    </section>
+  </main>
+  <footer class="shell footer"><span>小歇一下</span><span>單機小遊戲 · 05</span></footer>
+</body>
+</html>

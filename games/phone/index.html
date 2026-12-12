@@ -1,0 +1,165 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="utf-8">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='9' fill='%23a83e27'/%3E%3Cpath d='M12 11v10m8-10v10' stroke='%23fff2df' stroke-width='3' stroke-linecap='round'/%3E%3C/svg%3E">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f7f5ef">
+  <title>手機不要砸到臉！｜小歇一下</title>
+  <link rel="stylesheet" href="../../assets/site.css">
+  <link rel="stylesheet" href="./phone.css">
+  <script type="module" src="./game.js"></script>
+</head>
+<body class="phone-page">
+  <header class="topbar shell">
+    <a class="brand" href="../../"><span class="brand-icon" aria-hidden="true"><i></i><i></i></span>小歇一下</a>
+    <button type="button" class="quiet" data-sound aria-pressed="false">音效</button>
+  </header>
+  <main class="shell game-page">
+    <a class="back" href="../../">← 遊戲選單</a>
+    <div class="game-heading">
+      <div>
+        <p class="eyebrow"><span class="dot"></span> 04 / 睡前五分鐘</p>
+        <h1>手機不要砸到臉<span class="accent">！</span></h1>
+      </div>
+      <button type="button" class="quiet" id="pause" disabled>暫停</button>
+    </div>
+    <div class="game-layout">
+      <section class="playfield" aria-label="手機平衡遊戲">
+        <div class="stage phone-stage" id="stage">
+          <span class="stage-label">FIG. 04 / NIGHT SHIFT</span>
+          <div class="swipe-cue" id="swipe-cue">
+            <strong id="swipe-message" role="status">滑動預告 · 暫無</strong>
+            <span class="swipe-timer" aria-hidden="true"><i id="swipe-fill"></i></span>
+          </div>
+          <svg class="bedroom" viewBox="0 0 720 430" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+            <defs>
+              <radialGradient id="room-light" cx=".24" cy=".30" r=".8">
+                <stop stop-color="#e5c7a4"/><stop offset="1" stop-color="#aaa1ac"/>
+              </radialGradient>
+              <linearGradient id="quilt" x2=".24" y2="1">
+                <stop stop-color="#81988b"/><stop offset="1" stop-color="#526e64"/>
+              </linearGradient>
+              <linearGradient id="screen" x2=".7" y2="1">
+                <stop stop-color="#e1ece0"/><stop offset="1" stop-color="#a4bbb3"/>
+              </linearGradient>
+              <pattern id="floor-dots" width="15" height="15" patternUnits="userSpaceOnUse">
+                <circle cx="2" cy="2" r="1" fill="#514956" opacity=".19"/>
+              </pattern>
+              <clipPath id="quilt-edge"><path d="M178 348Q257 330 358 347T542 348V453H178Z"/></clipPath>
+            </defs>
+            <path fill="url(#room-light)" d="M0 0h720v430H0z"/>
+            <path fill="url(#floor-dots)" d="M0 0h720v430H0z"/>
+            <path d="M0 79h720M0 178h720M0 277h720M0 376h720" stroke="#6b626d" opacity=".15"/>
+            <rect x="548" y="49" width="109" height="96" rx="13" fill="#776d83"/>
+            <rect x="555" y="56" width="95" height="82" rx="8" fill="#555b76"/>
+            <path d="M619 71a18 18 0 1 0 16 26 18 18 0 0 1-16-26Z" fill="#f2d9a5"/>
+            <path d="M575 82h8m-4-4v8m16 28h6m-3-3v6" stroke="#e0c9a5" stroke-linecap="round"/>
+            <path d="M603 56v82" stroke="#776d83" stroke-width="3"/>
+            <rect x="76" y="115" width="86" height="115" rx="13" fill="#665459" opacity=".24"/>
+            <rect x="70" y="108" width="86" height="113" rx="13" fill="#ab806e"/>
+            <rect x="76" y="113" width="74" height="99" rx="9" fill="#c0967e"/>
+            <circle cx="113" cy="147" r="53" fill="#ffe3a9" opacity=".27"/>
+            <circle cx="113" cy="147" r="31" fill="#b18c72"/>
+            <circle cx="113" cy="143" r="29" fill="#f5d7a5"/>
+            <circle cx="113" cy="143" r="22" fill="none" stroke="#fff1cf" stroke-width="2"/>
+            <rect x="98" y="187" width="30" height="12" rx="3" fill="#77637a" transform="rotate(-8 113 193)"/>
+            <rect x="177" y="46" width="375" height="430" rx="35" fill="#635664" opacity=".24"/>
+            <rect x="169" y="38" width="382" height="430" rx="35" fill="#80686e"/>
+            <rect x="178" y="56" width="364" height="402" rx="28" fill="#e0c5b6"/>
+            <rect x="192" y="74" width="336" height="352" rx="24" fill="#ebd5c7"/>
+            <path d="M247 159Q358 142 472 159q16 4 17 23l2 82q-1 19-19 23-109 10-226 0-17-4-17-23l2-82q1-19 16-23Z" fill="#ae8b86" opacity=".26"/>
+            <path d="M246 150Q358 135 471 150q17 3 18 22l2 82q-1 19-19 22-110 12-226 0-17-3-17-22l2-82q1-19 15-22Z" fill="#fbebd8"/>
+            <path d="M248 159q110-14 222 0m-225 108q111 11 230 0" fill="none" stroke="#e3c6b5" stroke-width="2" stroke-dasharray="3 4"/>
+            <path d="M268 358q0-71 60-78h64q61 7 60 78Z" fill="#78879b"/>
+            <path d="M336 260h48v27q-24 24-48 0Z" fill="#c9947f"/>
+            <ellipse cx="360" cy="232" rx="49" ry="50" fill="#594b50"/>
+            <ellipse cx="316" cy="243" rx="10" ry="12" fill="#ce9b87"/>
+            <ellipse cx="404" cy="243" rx="10" ry="12" fill="#ce9b87"/>
+            <path d="M319 230q0-31 41-34 41 3 41 34v19q-3 35-41 39-38-4-41-39Z" fill="#ebbaa0"/>
+            <path d="M316 233q-9-45 31-48 31-15 51 14l5 33-11-6-9-22q-25 19-57 16l-1 12Z" fill="#594b50"/>
+            <g class="phone-face" fill="none" stroke="#594b50" stroke-width="2.7" stroke-linecap="round">
+              <path d="M332 243q6-7 13 0m30 0q6-7 13 0m-34 16q6 5 12 0"/>
+            </g>
+            <g class="phone-surprise" fill="none" stroke="#594b50" stroke-width="2.7" stroke-linecap="round">
+              <path d="m332 237 13 6-12 5m55-11-13 6 12 5"/>
+              <ellipse cx="360" cy="261" rx="5" ry="6"/>
+            </g>
+            <path d="M327 254h8m50 0h8" stroke="#cc887b" stroke-width="3" stroke-linecap="round" opacity=".7"/>
+            <path d="M178 348Q257 330 358 347T542 348V453H178Z" fill="url(#quilt)"/>
+            <g clip-path="url(#quilt-edge)" fill="none" stroke="#d7ded0" opacity=".32">
+              <path d="M174 371q90-16 184 0t190 0m-374 12q90-16 184 0t190 0m-374 23q90-16 184 0t190 0m-323-68v110m65-110v110m70-110v110m70-110v110m65-110v110"/>
+            </g>
+            <g id="arms" fill="none" stroke-linecap="round">
+              <path id="sleeves" stroke="#64758b" stroke-width="33" d="M278 324Q258 300 273 263M442 324Q462 300 447 263"/>
+              <path id="forearms" stroke="#dfa991" stroke-width="22"/>
+              <path id="wrists" stroke="#efbfa5" stroke-width="19"/>
+            </g>
+            <ellipse id="phone-shadow" cx="360" cy="219" rx="38" ry="12" fill="#584c57" opacity=".14"/>
+            <g id="handset">
+              <rect class="phone-risk" x="-39" y="-59" width="78" height="121" rx="17"/>
+              <rect x="-35" y="-55" width="70" height="113" rx="13" fill="#424951"/>
+              <rect x="-30" y="-51" width="60" height="102" rx="10" fill="url(#screen)"/>
+              <path d="M-10-47h20M-9 46H9" stroke="#5d706e" stroke-width="3" stroke-linecap="round"/>
+              <path d="M-20-34h40v27h-40z" fill="#f1e3cd"/>
+              <path d="m-20-9 13-13 8 7 8-10 11 15v3h-40Z" fill="#90a598"/>
+              <circle cx="10" cy="-27" r="3" fill="#d6a77e"/>
+              <path d="M-19 3h38m-38 8H7m-26 12h38m-38 8h29" stroke="#607a74" stroke-width="2.5" stroke-linecap="round" opacity=".75"/>
+            </g>
+            <g id="scene-momentum" opacity="0" fill="none" stroke-linecap="round" stroke-linejoin="round">
+              <path d="m0-9 9 9-9 9m12-15 6 6-6 6" stroke="#f9efdf" stroke-width="6"/>
+              <path d="m0-9 9 9-9 9m12-15 6 6-6 6" stroke="#536d66" stroke-width="2.5"/>
+            </g>
+            <g class="phone-impact">
+              <path d="m403 199 11-8m-5 23 15-3m-21 19 13 7m-96-35-11-9m5 24-14-2" fill="none" stroke="#fff2c6" stroke-width="4" stroke-linecap="round"/>
+              <g transform="translate(440 166) rotate(7)">
+                <rect x="-27" y="-17" width="54" height="32" rx="12" fill="#fff3d6"/>
+                <path d="m-11 9-6 13 17-10" fill="#fff3d6"/>
+                <text x="0" y="6" text-anchor="middle" fill="#804a3c" font-size="17" font-weight="800">咚！</text>
+              </g>
+            </g>
+          </svg>
+          <div class="overlay" id="overlay">
+            <div class="panel" aria-labelledby="panel-title">
+              <p class="eyebrow" id="panel-label">04 / 睡前五分鐘</p>
+              <h2 id="panel-title">再滑一下就睡。</h2>
+              <p id="panel-text">看手機上方的預告，先向反側留空間。旁邊的小箭頭顯示慣性方向。</p>
+              <ul class="how-to" id="instructions">
+                <li><kbd>A</kbd>／<kbd>←</kbd> 向左推；<kbd>D</kbd>／<kbd>→</kbd> 向右推。</li>
+                <li>手機可按住下方的左右按鈕。</li>
+              </ul>
+              <p class="result" id="result" hidden></p>
+              <p class="phone-record" id="new-record" hidden>✦ NEW RECORD！新紀錄</p>
+              <div class="panel-actions">
+                <button type="button" class="primary" id="action">開始遊戲</button>
+                <a class="quiet" href="../../">返回首頁</a>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="controls phone-controls">
+          <button class="hold" type="button" id="left" aria-keyshortcuts="A ArrowLeft" disabled>← 向左推</button>
+          <span id="hint">按住施力 · 放手仍會滑動</span>
+          <button class="hold" type="button" id="right" aria-keyshortcuts="D ArrowRight" disabled>向右推 →</button>
+        </div>
+        <div class="phone-gauge" aria-label="平衡儀表">
+          <div class="phone-gauge-label">
+            <strong id="balance-state" role="status">Stable · 平穩</strong>
+            <span id="tilt-text">角度居中</span>
+          </div>
+          <div class="phone-track" aria-hidden="true"><i id="momentum" hidden></i><i id="needle"></i></div>
+          <div class="phone-gauge-ends" aria-hidden="true"><span>偏左</span><span>中心</span><span>偏右</span></div>
+        </div>
+      </section>
+      <aside class="scoreboard phone-score" aria-label="遊戲成績">
+        <p class="eyebrow">本局報表 / SURVIVAL</p>
+        <div class="stat main-stat"><span>本局存活</span><strong><span id="time">0.0</span> <small>秒</small></strong></div>
+        <div class="stat"><span>歷史最長</span><strong><span id="best">0.0</span> 秒</strong></div>
+        <div class="stat phone-stage-stat"><span>難度階段</span><strong id="difficulty">熟悉</strong></div>
+        <p class="tip">手機旁的小箭頭顯示慣性方向；下方儀表的空心點也會顯示預估偏移。</p>
+      </aside>
+    </div>
+  </main>
+  <footer class="shell footer"><span>小歇一下</span><span>04 / 睡前五分鐘</span></footer>
+</body>
+</html>

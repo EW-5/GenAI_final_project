@@ -1,0 +1,71 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="utf-8">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='9' fill='%23a83e27'/%3E%3Cpath d='M12 11v10m8-10v10' stroke='%23fff2df' stroke-width='3' stroke-linecap='round'/%3E%3C/svg%3E">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f7f5ef">
+  <title>冰淇淋不要倒！｜小歇一下</title>
+  <link rel="stylesheet" href="../../assets/site.css">
+  <link rel="stylesheet" href="./ice-cream.css">
+  <script type="module" src="./game.js"></script>
+</head>
+<body>
+  <header class="topbar shell">
+    <a class="brand" href="../../"><span class="brand-icon" aria-hidden="true"><i></i><i></i></span>小歇一下</a>
+    <button type="button" class="quiet" data-sound aria-pressed="false">音效</button>
+  </header>
+  <main class="shell game-page">
+    <a class="back" href="../../">← 遊戲選單</a>
+    <div class="game-heading">
+      <div><p class="eyebrow"><span class="dot"></span> 03 / SCOOP STACK</p><h1>冰淇淋不要倒<span class="accent">！</span></h1></div>
+    </div>
+    <div class="game-layout ice-layout">
+      <section class="playfield" aria-label="冰淇淋遊戲區">
+        <div class="shift-bar">
+          <div><strong id="level">第 1 球</strong><span id="difficulty">標準 · 新手</span></div>
+          <div class="ice-lean"><span id="lean-label">重心居中</span><div id="lean" class="ice-lean-track" role="meter" aria-label="塔的重心" aria-valuemin="-100" aria-valuemax="100" aria-valuenow="0" aria-valuetext="重心居中"><i aria-hidden="true"></i></div></div>
+          <div class="ice-balance"><label for="balance">穩定度</label><span id="balance-value" aria-hidden="true">100%</span><progress id="balance" value="100" max="100"></progress></div>
+        </div>
+        <div class="stage ice-stage" id="stage">
+          <canvas id="scoops" aria-hidden="true"></canvas>
+          <span class="stage-label" aria-hidden="true">FIG. 03 / ICE CREAM</span>
+          <p id="notice" class="notice" aria-hidden="true" hidden></p>
+          <div id="overlay" class="overlay">
+            <div class="panel">
+              <p class="eyebrow" id="panel-label">03 / 今日口味</p>
+              <h2 id="panel-title">你能疊幾球？</h2>
+              <p id="panel-text">點畫面或按空白鍵放球。重心偏了，就瞄準紅色菱形往回修正。</p>
+              <fieldset class="ice-modes" id="modes" aria-describedby="mode-hint">
+                <legend>遊戲難度</legend>
+                <label><input type="radio" name="mode" value="relaxed"><span>悠閒</span></label>
+                <label><input type="radio" name="mode" value="standard" checked><span>標準</span></label>
+                <label><input type="radio" name="mode" value="expert"><span>挑戰</span></label>
+              </fieldset>
+              <p id="mode-hint">逐步加速，越高越容易偏重。</p>
+              <p class="ice-record" id="new-record" hidden>✦ NEW RECORD！</p>
+              <div id="result" class="result">歷史最高 0 層</div>
+              <div class="panel-actions">
+                <button type="button" class="primary" id="action">開始遊戲</button>
+                <a class="quiet" href="../../">返回首頁</a>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="controls">
+          <div><strong id="status" role="status">準備疊冰淇淋</strong><span id="aim-hint">對準虛線中央，點遊戲區或按空白鍵</span></div>
+          <button type="button" class="hold ice-drop" id="drop" disabled>放下冰球 <kbd>Space</kbd></button>
+        </div>
+      </section>
+      <aside class="scoreboard ice-scoreboard" aria-label="成績與紀錄">
+        <p class="eyebrow">今日堆疊紀錄</p>
+        <div class="stat main-stat"><span>目前層數</span><strong id="score">0</strong><span class="multiplier">層</span></div>
+        <div class="stat"><span>歷史最高層數</span><strong id="best-score">0</strong></div>
+        <div class="stat"><span>本局 Perfect</span><strong id="perfect">0</strong></div>
+        <div class="stat"><span>連續 Perfect</span><strong id="streak">0</strong></div>
+      </aside>
+    </div>
+  </main>
+  <footer class="shell footer"><span>小歇一下</span><span>單機小遊戲 · 03</span></footer>
+</body>
+</html>

@@ -1,0 +1,85 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="utf-8">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='9' fill='%23a83e27'/%3E%3Cpath d='M12 11v10m8-10v10' stroke='%23fff2df' stroke-width='3' stroke-linecap='round'/%3E%3C/svg%3E">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f7f5ef">
+  <title>貓咪推推樂｜小歇一下</title>
+  <link rel="stylesheet" href="../../assets/site.css">
+  <link rel="stylesheet" href="./cat.css">
+  <script type="module" src="./game.js"></script>
+</head>
+<body class="cat-page">
+  <header class="topbar shell">
+    <a class="brand" href="../../"><span class="brand-icon" aria-hidden="true"><i></i><i></i></span>小歇一下</a>
+    <button type="button" class="quiet" data-sound aria-pressed="false">音效</button>
+  </header>
+  <main class="shell game-page">
+    <a class="back" href="../../">← 遊戲選單</a>
+    <div class="game-heading">
+      <div>
+        <p class="eyebrow"><span class="dot"></span> 02 / 桌面巡邏</p>
+        <h1>貓咪推推樂<span class="accent">。</span></h1>
+      </div>
+      <button type="button" class="quiet" id="pause" aria-keyshortcuts="Escape" disabled>暫停</button>
+    </div>
+    <div class="game-layout">
+      <section class="playfield" aria-label="貓咪推物遊戲">
+        <div class="shift-bar cat-mission">
+          <div>
+            <strong id="mission">第 1 / 10 關 · 兩只杯子</strong>
+            <span id="targets">杯子 × 2</span>
+            <strong class="cat-progress">推落 <span id="progress">0 / 2</span> <span id="parking" hidden> · 花瓶就位 <b id="parked"></b></span></strong>
+          </div>
+          <div class="cat-clock" id="clock">
+            <span id="clock-label">距離主人回家</span>
+            <strong><span id="time">28</span> 秒</strong>
+            <progress id="timer" max="28" value="28" aria-label="距離主人回家的時間"></progress>
+          </div>
+        </div>
+        <div class="stage cat-stage" id="stage" tabindex="-1" data-panel="true">
+          <span class="stage-label">FIG. 02 / THE TABLETOP</span>
+          <svg class="cat-scene" id="scene" aria-hidden="true"></svg>
+          <div class="overlay" id="overlay">
+            <div class="panel" aria-labelledby="panel-title">
+              <p class="eyebrow" id="panel-label">02 / 桌面巡邏</p>
+              <h2 id="panel-title">主人回來前，闖過十關！</h2>
+              <p id="panel-text">倒數結束前，推下 ＋ 標記的物品。白圈會標出貓咪面前可以推的物品。</p>
+              <ul class="how-to" id="instructions">
+                <li><kbd>A</kbd>／<kbd>←</kbd>、<kbd>D</kbd>／<kbd>→</kbd> 移動，<kbd>空白鍵</kbd> 出掌。手機可按住左右鍵、點「推！」。</li>
+                <li>後段要把擋路的花瓶推到綠色杯墊，騰出通道。</li>
+                <li>每關可掉落 1 個點心罐（－）。花瓶（！）一掉下桌就結束。</li>
+              </ul>
+              <p class="result" id="result">闖關最高 0 分</p>
+              <p class="cat-record" id="new-record" hidden>✦ 新紀錄</p>
+              <div class="panel-actions">
+                <button type="button" class="primary" id="action">開始遊戲</button>
+                <a class="quiet" href="../../">返回首頁</a>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="controls cat-controls">
+          <button class="hold" type="button" id="left" aria-keyshortcuts="A ArrowLeft" disabled>← 向左</button>
+          <button class="primary" type="button" id="push" aria-keyshortcuts="Space" disabled>推！</button>
+          <button class="hold" type="button" id="right" aria-keyshortcuts="D ArrowRight" disabled>向右 →</button>
+        </div>
+        <div class="cat-feedback">
+          <span id="hint">從物品內側朝桌緣推。</span>
+          <strong id="feedback" role="status"></strong>
+        </div>
+      </section>
+      <aside class="scoreboard cat-score" aria-label="遊戲成績">
+        <p class="eyebrow">本局報表 / CAT PATROL</p>
+        <div class="stat main-stat"><span>累積分數</span><strong id="score">0</strong></div>
+        <div class="stat"><span>闖關最高</span><strong id="best">0</strong></div>
+        <div class="stat"><span>本關失誤</span><strong id="mistakes">0 / 1</strong></div>
+        <div class="stat"><span>已通過</span><strong id="cleared">0 關</strong></div>
+        <p class="tip cat-legend"><span><b>＋</b> 目標，推下得 100 分</span><span><b>－</b> 點心罐，掉落算失誤</span><span><b>！</b> 花瓶，掉落即結束</span></p>
+      </aside>
+    </div>
+  </main>
+  <footer class="shell footer"><span>小歇一下</span><span>02 / 桌面巡邏</span></footer>
+</body>
+</html>

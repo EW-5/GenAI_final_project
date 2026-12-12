@@ -1,0 +1,118 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="utf-8">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='9' fill='%23a83e27'/%3E%3Cpath d='M12 11v10m8-10v10' stroke='%23fff2df' stroke-width='3' stroke-linecap='round'/%3E%3C/svg%3E">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f7f5ef">
+  <title>上課賣亂來！｜小歇一下</title>
+  <link rel="stylesheet" href="../../assets/site.css">
+  <link rel="stylesheet" href="./classroom.css">
+  <script type="module" src="./game.js"></script>
+</head>
+<body class="classroom-page">
+  <header class="topbar shell">
+    <a class="brand" href="../../"><span class="brand-icon" aria-hidden="true"><i></i><i></i></span>小歇一下</a>
+    <button class="quiet" type="button" data-sound>音效</button>
+  </header>
+  <main class="shell game-page">
+    <a class="back" href="../../">← 遊戲選單</a>
+    <div class="game-heading">
+      <div>
+        <p class="eyebrow"><span class="dot"></span> 05 / 教室對抗賽</p>
+        <h1>上課賣亂來<span class="accent">！</span></h1>
+      </div>
+      <button class="quiet" id="pause" type="button" disabled>暫停</button>
+    </div>
+    <section class="classroom-briefing" id="settings" aria-labelledby="briefing-title">
+      <div class="classroom-rules">
+        <h2 id="briefing-title">開賽前先看規則</h2>
+        <ol class="classroom-flow">
+          <li><strong>先做自己的任務</strong><span>你是藍隊一員。兩隊共八人，同時進行四項任務。</span></li>
+          <li><strong>老師轉身就收手</strong><span>背對教室才可動作。看到黃色預警，就放手或取消蓄力。</span></li>
+          <li><strong>完成後挑一項支援</strong><span>點藍隊的未完成任務，和隊友一起把同一條進度做滿。</span></li>
+        </ol>
+        <p class="classroom-win-rule">先完成四項任務的隊伍獲勝。時間到時依序比較平均進度、完成任務數，兩者相同則平手。</p>
+        <div class="classroom-rule-grid">
+          <article><h3>打爆氣球</h3><p><strong>連點打氣，直到氣球爆破。</strong></p><p>連按 <kbd>空白鍵</kbd> 或打氣鈕。長按只算一下。停手後會洩氣，老師巡視時也一樣。</p></article>
+          <article><h3>偷偷吃東西</h3><p><strong>按住咀嚼 → 咀嚼滿 → 吞嚥。</strong></p><p>按住 <kbd>空白鍵</kbd> 咀嚼，再按 <kbd>Enter</kbd> 或吞嚥鈕。老師要轉身時可先放手，保留這一口的咀嚼進度。</p></article>
+          <article><h3>紙飛機投射</h3><p><strong>摺好飛機 → 瞄準 → 蓄力放手。</strong></p><p>按住 <kbd>空白鍵</kbd> 摺到滿。鬆手後用 <kbd>←</kbd> <kbd>→</kbd> 瞄準，再按住空白鍵，到力道條標記區時放手。</p></article>
+          <article><h3>水瓶翻轉挑戰</h3><p><strong>翻滿一圈，讓瓶底直立落桌。</strong></p><p>先把角度靠近 0°，按住 <kbd>空白鍵</kbd> 到建議力道再放手。用 <kbd>←</kbd> <kbd>→</kbd> 調角度，或直接拖曳拋瓶鈕。</p></article>
+        </div>
+        <div class="classroom-briefing-notes">
+          <article><h3>老師轉身就收手</h3><p>老師背對教室時才安全。看到轉身提示就放手，蓄力中請按 <kbd>C</kbd> 或「收起」取消。道具在空中也可能被發現。等老師完全轉回黑板再動。</p></article>
+          <article><h3>支援與失誤怎麼算</h3><p>例如打爆氣球後，可以點藍隊的紙飛機任務，和隊友各自摺紙、合計命中。投歪或翻倒可再試，被老師抓到才會清空當前的共同任務。按 <kbd>Esc</kbd> 可暫停。</p></article>
+        </div>
+      </div>
+      <div class="classroom-console classroom-setup">
+        <h2>對戰設定</h2>
+        <form id="setup">
+          <label>難度<select id="difficulty">
+            <option value="easy">簡單</option><option value="normal" selected>普通</option><option value="hard">困難</option>
+          </select></label>
+          <label>最長比賽時間<select id="minutes">
+            <option value="10">10 分鐘</option><option value="15">15 分鐘</option><option value="20">20 分鐘</option>
+          </select></label>
+          <label>初始任務<select id="initial"></select></label>
+          <p id="setup-hint"></p>
+          <button class="primary" id="start" type="submit">進入教室</button>
+        </form>
+        <details><summary>歷史紀錄</summary><p id="history"></p></details>
+      </div>
+    </section>
+    <div class="classroom-layout" id="match-view" hidden>
+      <section class="playfield" aria-label="教室與操作">
+        <div class="classroom-score">
+          <div><b id="blue-score">0%</b><span id="blue-count">藍隊 · 0 / 4</span></div>
+          <div><b id="clock">10:00</b><span>剩餘時間</span></div>
+          <div><b id="red-score">0%</b><span id="red-count">紅隊 · 0 / 4</span></div>
+          <p id="teacher" role="status" class="classroom-teacher">老師面向黑板 · 可以動作</p>
+        </div>
+        <div class="stage classroom-stage" id="classroom-stage">
+          <canvas id="room" aria-label="教室全景，黃色標記為玩家座位"></canvas>
+          <p class="classroom-key">◆ 你的座位</p>
+          <button class="quiet classroom-expand" id="expand-room" type="button" aria-pressed="false">放大教室</button>
+          <div class="overlay" id="overlay" hidden>
+            <div class="panel" id="count-panel" hidden><strong id="countdown">3</strong></div>
+            <div class="panel" id="pause-panel" hidden>
+              <h2>比賽暫停</h2>
+              <button class="primary" type="button" id="resume">繼續比賽</button>
+            </div>
+          </div>
+        </div>
+        <section class="classroom-console" id="task-console" hidden aria-label="目前任務">
+          <div class="classroom-console-head"><h2 id="task-title"></h2><b id="task-score"></b></div>
+          <p id="task-hint"></p>
+          <p id="task-detail"></p>
+          <p id="feedback" role="status"></p>
+          <div class="classroom-meter" id="meter" hidden>
+            <span id="meter-label"></span><div class="classroom-track"><i id="meter-fill"></i><b id="meter-target"></b></div>
+          </div>
+          <div class="classroom-actions">
+            <button class="quiet" type="button" id="aim-left" aria-label="向左瞄準">←</button>
+            <button class="hold" type="button" id="main-action"></button>
+            <button class="quiet" type="button" id="aim-right" aria-label="向右瞄準">→</button>
+            <button class="quiet" type="button" id="swallow">吞嚥</button>
+            <button class="quiet" type="button" id="hide-prop">收起／取消蓄力</button>
+          </div>
+        </section>
+        <section class="classroom-console" id="results" hidden>
+          <h2 id="result-title" tabindex="-1"></h2>
+          <p id="result-summary"></p>
+          <dl id="result-details"></dl>
+          <div class="classroom-actions">
+            <button class="primary" type="button" id="replay">再玩一次</button>
+            <button class="quiet" type="button" id="change">重新選擇設定</button>
+            <a class="quiet" href="../../">返回首頁</a>
+          </div>
+        </section>
+      </section>
+      <aside class="scoreboard classroom-teams" aria-label="兩隊任務進度">
+        <div id="blue-tasks"></div>
+        <div id="red-tasks"></div>
+      </aside>
+    </div>
+  </main>
+  <footer class="shell footer"><span>小歇一下</span><span>05 / 教室對抗賽</span></footer>
+</body>
+</html>
